@@ -1,0 +1,185 @@
+* main colors */
+:root{
+  --main-orange: #ff6b35;
+  --light-orange: #f7931e;
+  --bg-light-1: #fff3e0;
+  --bg-light-2: #ffe0b2;
+}
+
+*{
+  font-family: Segoe UI, Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* body background */
+body{
+  background: linear-gradient(135deg, var(--bg-light-1), var(--bg-light-2));
+  padding-top: 80px;
+}
+
+/* navbar styling */
+.navbar{
+  background: linear-gradient(45deg, var(--main-orange), var(--light-orange)) !important;
+  box-shadow: 0 4px 18px rgba(255,107,53,0.35);
+}
+
+/* hero section */
+.hero-section{
+  min-height: 70vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.4)),
+    url("https://images.unsplash.com/photo-1551028719-00167b16eac5?w=1920");
+  background-size: cover;
+  background-position: center;
+}
+
+/* tiffin provider card */
+.tiffin-card{
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  transition: 0.3s ease;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.tiffin-card:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 22px 45px rgba(0,0,0,0.2);
+}
+
+/* provider image */
+.provider-img{
+  height: 220px;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* timing badge */
+.timing-badge{
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(255,255,255,0.95);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+/* logo circle */
+.tiffin-logo{
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, var(--main-orange), var(--light-orange));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+/* tabs section */
+.nav-tabs{
+  border: none;
+  background-color: #f8f9fa;
+}
+
+.nav-tabs .nav-link{
+  border: none;
+  padding: 14px 10px;
+  color: #666;
+  font-weight: 500;
+}
+
+.nav-tabs .nav-link.active{
+  background: linear-gradient(45deg, var(--main-orange), var(--light-orange));
+  color: #fff;
+}
+
+/* menu items */
+.menu-item-card{
+  border-radius: 15px;
+  border: 2px solid transparent;
+  transition: 0.25s ease;
+}
+
+.menu-item-card:hover{
+  border-color: var(--main-orange);
+  transform: translateY(-2px);
+}
+
+/* quantity buttons */
+.qty-btn{
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--main-orange);
+  color: white;
+  border: none;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* timing cards */
+.timing-card{
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* breakfast */
+.breakfast-card{
+  background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+  color: #856404;
+}
+
+/* lunch */
+.lunch-card{
+  background: linear-gradient(135deg, #d1ecf1, #a8dadc);
+  color: #0c5460;
+}
+
+/* dinner */
+.dinner-card{
+  background: linear-gradient(135deg, #f8d7da, #e2b0b5);
+  color: #721c24;
+}
+
+.timing-card:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 7px 22px rgba(0,0,0,0.15);
+}
+
+/* order items */
+.order-item{
+  background-color: #f8f9fa;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  border-left: 4px solid #28a745;
+}
+
+/* buttons */
+.btn{
+  border-radius: 25px;
+  font-weight: 600;
+  padding: 10px 25px;
+}
+
+/* responsive */
+@media(max-width:768px){
+  .provider-img{
+    height: 180px;
+  }
+
+  .tiffin-logo{
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+  }
+}

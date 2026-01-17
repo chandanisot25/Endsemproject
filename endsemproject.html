@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TiffinHub - Weekly Menu with Timings</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" href="#">🍛 TiffinHub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tiffins">Tiffins</a></li>
+                    <li class="nav-item"><button class="btn btn-outline-light ms-2" onclick="showRegister()">Add Service</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero-section min-vh-70 d-flex align-items-center text-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-3 fw-bold mb-4">Weekly Tiffin + Timings</h1>
+                    <p class="lead fs-4 mb-4">Breakfast 8AM | Lunch 1PM | Dinner 8PM</p>
+                    <div class="input-group mb-4" style="max-width: 500px;">
+                        <input type="text" class="form-control form-control-lg" id="searchInput" placeholder="Search tiffin service...">
+                        <button class="btn btn-warning btn-lg"><i class="bi bi-search"></i></button>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500" alt="Tiffin" class="img-fluid rounded-5 shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Providers -->
+    <section id="tiffins" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-danger mb-3">Tiffin Services</h2>
+                <p class="lead">Click to see weekly menu + exact delivery timings</p>
+            </div>
+            <div class="row g-4" id="providerList"></div>
+        </div>
+    </section>
+
+    <!-- Weekly Menu Modal -->
+    <div class="modal fade" id="weeklyMenuModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header bg-warning text-dark border-0">
+                    <div class="d-flex align-items-center">
+                        <div class="tiffin-logo me-3" id="modalLogo">🍛</div>
+                        <h5 class="modal-title mb-0" id="providerNameModal"></h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <!-- TIMING CARDS -->
+                    <div class="p-4 bg-light border-bottom">
+                        <h6 class="mb-3"><i class="bi bi-clock"></i> Delivery Timings</h6>
+                        <div class="row g-2" id="mealTimings">
+                            <div class="col-4"><div class="card h-100 timing-card breakfast-card"></div></div>
+                            <div class="col-4"><div class="card h-100 timing-card lunch-card"></div></div>
+                            <div class="col-4"><div class="card h-100 timing-card dinner-card"></div></div>
+                        </div>
+                    </div>
+
+                    <!-- WEEKLY TABS -->
+                    <ul class="nav nav-tabs nav-fill mb-0" id="weekTabs" role="tablist">
+                        <li class="nav-item"><button class="nav-link active" id="mon-tab" data-bs-toggle="tab" data-bs-target="#mon">Mon</button></li>
+                        <li class="nav-item"><button class="nav-link" id="tue-tab" data-bs-toggle="tab" data-bs-target="#tue">Tue</button></li>
+                        <li class="nav-item"><button class="nav-link" id="wed-tab" data-bs-toggle="tab" data-bs-target="#wed">Wed</button></li>
+                        <li class="nav-item"><button class="nav-link" id="thu-tab" data-bs-toggle="tab" data-bs-target="#thu">Thu</button></li>
+                        <li class="nav-item"><button class="nav-link" id="fri-tab" data-bs-toggle="tab" data-bs-target="#fri">Fri</button></li>
+                        <li class="nav-item"><button class="nav-link" id="sat-tab" data-bs-toggle="tab" data-bs-target="#sat">Sat</button></li>
+                        <li class="nav-item"><button class="nav-link" id="sun-tab" data-bs-toggle="tab" data-bs-target="#sun">Sun</button></li>
+                    </ul>
+
+                    <div class="tab-content p-4" id="weekContent">
+                        <div class="tab-pane fade show active" id="mon" role="tabpanel"></div>
+                        <div class="tab-pane fade" id="tue" role="tabpanel"></div>
+                        <div class="tab-pane fade" id="wed" role="tabpanel"></div>
+                        <div class="tab-pane fade" id="thu" role="tabpanel"></div>
+                        <div class="tab-pane fade" id="fri" role="tabpanel"></div>
+                        <div class="tab-pane fade" id="sat" role="tabpanel"></div>
+                        <div class="tab-pane fade" id="sun" role="tabpanel"></div>
+                    </div>
+
+                    <!-- Order Summary -->
+                    <div class="p-4 bg-light border-top">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h5>Order Summary <span class="badge bg-success fs-6" id="totalItems">(0 items)</span></h5>
+                                <div id="orderItemsList"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card sticky-top">
+                                    <div class="card-body text-center">
+                                        <h4 class="text-danger mb-3">Total: <span id="grandTotal">₹0</span></h4>
+                                        <div class="mb-3 p-2 bg-warning bg-opacity-25 rounded">
+                                            <small class="text-muted">📞 <span id="providerPhone"></span></small>
+                                        </div>
+                                        <button class="btn btn-success w-100 mb-2" id="placeOrderBtn" onclick="confirmWeeklyOrder()" disabled>
+                                            <i class="bi bi-truck"></i> Place Order
+                                        </button>
+                                        <button class="btn btn-outline-secondary w-100" onclick="clearWeeklyOrder()">Clear Cart</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal fade" id="registerModal">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5>Add Your Tiffin Service</h5>
+                </div>
+                <div class="modal-body">
+                    <form id="providerForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="text" class="form-control mb-3" placeholder="Service Name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="tel" class="form-control mb-3" placeholder="Phone Number" required>
+                            </div>
+                        </div>
+                        <input type="text" class="form-control mb-2" placeholder="Area">
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label>Breakfast</label>
+                                <input type="text" class="form-control" id="breakfastTime" placeholder="8:00 AM">
+                            </div>
+                            <div class="col-md-4">
+                                <label>Lunch</label>
+                                <input type="text" class="form-control" id="lunchTime" placeholder="1:00 PM">
+                            </div>
+                            <div class="col-md-4">
+                                <label>Dinner</label>
+                                <input type="text" class="form-control" id="dinnerTime" placeholder="8:00 PM">
+                            </div>
+                        </div>
+                        <textarea class="form-control mb-3" rows="6" placeholder='{
+  "monday": [
+    {"name":"Poha (Breakfast)","price":45,"mealType":"breakfast","img":"https://images.unsplash.com/photo-1625859196425-9e0e3b7a5a47?w=300"},
+    {"name":"Dal Rice (Lunch)","price":85,"mealType":"lunch","img":"https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=300"}
+  ]
+}' required></textarea>
+                        <button type="submit" class="btn btn-success w-100">Register Now</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
